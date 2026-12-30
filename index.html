@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>फिटर ट्रेड टेस्ट</title>
+
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#111c2e;font:16px/1.4 sans-serif}
+main{max-width:480px;margin:auto;padding:12px 12px 90px}
+.card{background:#fff;border:1px solid #cfd6e0;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0000000d;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #c3ccd8;border-radius:10px;padding:10px;max-width:100%}
+input,textarea{width:100%;margin:4px 0}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;padding:0}
+.ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:26px;flex:none}
+.tiles{display:flex;gap:10px;margin-top:12px}.tiles button{flex:1;font-weight:700;font-size:14px}.tiles span{display:block;font-size:34px}
+.main{background:#1d55c9;color:#fff;border:0;font-weight:700;margin:4px 0}
+.on{background:#e3f6e8;border-color:#2e9e55}.full{display:block;width:100%;text-align:left;margin:6px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #cfd6e0;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;font-size:12px}
+img{max-width:100%}iframe{width:100%;height:60vh;border:1px solid #cfd6e0;background:#fff}
+body.ex nav{display:none}body.ex main{max-width:760px;padding:6px}.pal{display:grid;gap:4px;overflow:auto}.cur{outline:3px solid #e8a200}.key i{display:inline-block}
+.tab{display:inline-block;background:#fff;border-top:4px solid #1257a6;border-radius:8px 8px 0 0;padding:6px 16px;font-weight:700;text-align:center}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;padding:8px 12px;border-radius:10px;margin:6px 0}
+.exam .box{margin:0;border-radius:0 10px 10px 10px}.exam .opt{margin:8px 0;border-radius:8px}.exam .opt.on{background:#e3f6e8;border:2px solid #17703a}
+.pal button{border-radius:6px;background:#eceff3}.pal button.a{background:#2e9e55;color:#fff}.pal button.na{background:#d9534f;color:#fff}.pal button.m{background:#7b55b8;color:#fff}
+.pal{padding:4px}.exam .box+.box>strong{display:block;font-size:13px}.key{font-size:12px;line-height:1.8}.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;background:#eceff3;border:1px solid #b9cde4}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acts button{flex:1;min-width:120px}
+@media(min-width:700px){.exam{grid-template-columns:minmax(0,1fr) 260px}}
+body.ex{background:#e8eef6}body.ex header{display:none}body.ex main{max-width:760px;padding:6px}
+.cbt{background:#fff;border:1px solid #b9c6d6;border-radius:10px;overflow:hidden;font-size:15px;line-height:1.4}
+.cbt button{margin:0;padding:7px 10px;border-radius:5px;background:#fff;border:1px solid #c5ced9;font-weight:400;font-size:14px}
+.top{display:flex;justify-content:space-between;background:#1763a8;color:#fff;padding:8px 12px;font-weight:700}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 232px}.side{border-left:1px solid #d3dbe5;background:#f7f9fc}
+.tabs{background:#eef2f7;padding:6px 10px 0;height:54px}.cbt .tab{border-radius:6px 6px 0 0;border-top:3px solid #1763a8;line-height:1.2}
+.qa{padding:12px 14px}.qa p{margin:8px 0}.cbt .opt{display:block;width:100%;text-align:left;margin:8px 0;border-color:transparent}.cbt .opt.on{background:#e3f6e8;border-color:#4a9d62}
+.who{padding:8px 10px;line-height:1.3}.ph{background:#dfe8f3;padding:6px 10px;font-weight:700}.side .key{display:grid;grid-template-columns:1fr 1fr;padding:6px 10px;line-height:1.5}
+.side .pal{grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 8px;max-height:310px}.side .pal button{padding:4px 0;font-size:13px;background:#eceff3}
+.side .pal button.a{background:#2e9e55;color:#fff}.side .pal button.na{background:#d9534f;color:#fff}.side .pal button.m{background:#7b55b8;color:#fff}
+.foot{display:flex;gap:6px;padding:10px;border-top:1px solid #d3dbe5;white-space:nowrap}.cbt .foot .main{background:#1763a8;color:#fff;border-color:#8fd0a4;box-shadow:0 0 0 2px #bfe6cb}.gap{flex:1}
+select{font:inherit;width:100%;padding:10px;border-radius:10px;margin:4px 0}
+</style></head><body><main id="m"></main>
+<nav><button onclick="home()">🏠<br>Home</button><button onclick="tests('exam')">📄<br>Tests</button><button onclick="uploads()">☁️<br>Uploads</button><button onclick="admin()">👤<br>Admin</button></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCaMUnuZVRHRo_gdGIiygT7J0GoTrmwoos",authDomain:"fetter-test.firebaseapp.com",projectId:"fetter-test",storageBucket:"fetter-test.firebasestorage.app",messagingSenderId:"241054439666",appId:"1:241054439666:web:ba8a7e40778fb6f7aa186b"});
+const auth=firebase.auth(),db=firebase.firestore(),M=document.getElementById("m"),L="ABCD";
+let timer;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const btn=(x,f,c)=>{const b=el("button",x,c);b.onclick=f;return b};
+const card=(...k)=>{const d=el("div",null,"card");d.append(...k);return d};
+const box=(...k)=>card(...k);
+function parseCode(text){
+  text=text.trim().replace(/^```\w*|```$/g,"").trim();
+  if(text.startsWith("["))return JSON.parse(text);
+  const Q=text.match(/Q\s*=\s*`([\s\S]*?)`/),K=text.match(/K\s*=\s*["']([A-D]+)["']/);
+  if(Q&&K)return Q[1].trim().split("\n").map((l,k)=>{const p=l.split("|");return{q:p[0],o:p.slice(1),a:K[1][k]||""}});
+  const html=text.replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr)\b[^>]*>/gi,"$&\n");
+  const lines=new DOMParser().parseFromString(html,"text/html").body.textContent.split("\n").map(l=>l.trim()).filter(Boolean);
+  const out=[];let q=[],o=[];
+  for(const l of lines){
+    const an=l.match(/^(?:उत्तर|answer|ans)\s*[:=\-]?\s*\(?([A-D])\)?\.?$/i),op=l.match(/^\(?([A-D])\s*[).:]\s*(.+)$/i);
+    if(an){out.push({q:q.join(" "),o,a:an[1].toUpperCase()});q=[];o=[]}
+    else if(q.length&&op&&L.indexOf(op[1].toUpperCase())===o.length)o.push(op[2]);
+    else q.push(l);
+  }
+  if(!out.length)throw Error("इस कोड में सवाल नहीं मिले");
+  return out;
+}
+const shrink=file=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=el("canvas");c.width=i.width*k;c.height=i.height*k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.7))};i.onerror=no;i.src=URL.createObjectURL(file)});
+function start(x,set,name,roll){
+  const n=set.length,ans={},mark={},seen={},end=Date.now()+(x.min||n)*60000,clock=el("strong"),q=el("div",null,"box"),pal=el("div",null,"pal"),count=el("div",null,"key");
+  let i=0,over=false;
+  const go=k=>{i=Math.max(0,Math.min(n-1,k));draw()};
+  const draw=()=>{const c=set[i];seen[i]=1;q.textContent="";
+    const m=c.q.match(/^(.*?[\u0900-\u097F].*?)\s*\(([A-Za-z].{12,})\)\s*(.*)$/);
+    q.append(el("strong","Question "+(i+1)+":"));
+    if(m)q.append(el("p",m[1]+(m[3]?" "+m[3]:"")),el("p",m[2]));else q.append(el("p",c.q));
+    q.append(pic(c));
+    c.o.forEach((t,j)=>q.append(btn((ans[i]===j?"◉ ":"○ ")+"("+L[j]+") "+t,()=>{ans[i]=j;draw()},ans[i]===j?"opt on":"opt")));
+    count.textContent="Question "+(i+1)+" of "+n;
+    pal.textContent="";set.forEach((_,k)=>pal.append(btn(k+1,()=>go(k),(mark[k]?"m":k in ans?"a":seen[k]?"na":"")+(k===i?" cur":""))))};
+  const finish=()=>{if(over)return;over=true;window.done(x,set,name,roll,ans)};
+  const div=(c,...k)=>{const d=el("div",null,c);d.append(...k);return d};
+  const key=div("key");[["#2e9e55","Answered"],["#d9534f","Not Answered"],["#eceff3","Not Visited"],["#7b55b8","Marked for Review"]].forEach(([c,t])=>{const d=el("div"),sq=el("i");sq.style.background=c;d.append(sq,t);key.append(d)});
+  q.className="qa";
+  const foot=div("foot",btn("Clear Response",()=>{delete ans[i];draw()}),btn("Mark for Review & Next",()=>{mark[i]=1;go(i+1)}),div("gap"),btn("Previous",()=>go(i-1)),
+    btn("Save & Next",()=>{delete mark[i];go(i+1)},"main"),btn("Submit Test",()=>{if(confirm((n-Object.keys(ans).length)+" सवाल बाकी हैं। टेस्ट जमा करें?"))finish()}));
+  const time=div("",el("span","Time Left: "),clock);
+  const left=div("",div("tabs",div("tab",el("div","Trade Theory"),el("small","("+n+" Qs)"))),q);
+  const side=div("side",div("who",el("strong",name),el("div","Roll No: "+roll),count),el("div","Question Palette","ph"),key,pal);
+  show(div("cbt",div("top",el("span","फिटर ट्रेड टेस्ट"),time),div("mid",left,side),foot));wide(true);draw();
+  const tick=()=>{const t=Math.max(0,Math.round((end-Date.now())/1000));clock.textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");if(!t)finish()};
+  timer=setInterval(tick,1000);tick();
+}
+window.done=finish;
+const wide=on=>{document.body.classList.toggle("ex",on);document.querySelector("meta[name=viewport]").content=on?"width=700":"width=device-width,initial-scale=1"};
+const show=(...k)=>{clearInterval(timer);wide(false);M.textContent="";M.append(...k);scrollTo(0,0)};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const inp=(p,t)=>{const i=el("input");i.placeholder=p;if(t)i.type=t;return i};
+const pic=q=>{if(!q.img)return "";const i=el("img");i.src=q.img;return i};
+const fail=e=>show(card(el("p","काम नहीं हुआ: "+(e.code||e.message)),btn("Home",home,"main")));
+const rows=async c=>(await db.collection(c).get()).docs.map(d=>({id:d.id,...d.data()}));
+const isAdmin=()=>auth.currentUser&&!auth.currentUser.isAnonymous;
+const ensure=async()=>{if(!auth.currentUser)await auth.signInAnonymously()};
+async function exams(kind){const [ex,qs]=await Promise.all([rows("exams"),rows("questions")]);
+  if(!ex.some(x=>x.id==="1"))ex.unshift({id:"1",name:"टेस्ट 1"});qs.sort((a,b)=>a.t-b.t);
+  return ex.map(x=>({...x,kind:x.kind||"exam",qs:qs.filter(q=>(q.e||"1")===x.id)})).filter(x=>x.kind===kind)}
+function head(icon,bg,title,sub,go){const i=el("span",icon,"ic");i.style.background=bg;const t=el("div");t.append(el("strong",title),el("div",sub));const b=btn("",go,"row");b.append(i,t);return b}
+function tiles(list){const d=el("div",null,"tiles");list.forEach(([i,t,f])=>{const b=btn("",f);b.append(el("span",i),document.createTextNode(t));d.append(b)});return d}
+const adminTiles=()=>tiles([["✅","Exam Test Upload",()=>admin("exam")],["🖥️","C.B.T Exam Upload",()=>admin("cbt")],["📂","Study File Upload",()=>admin("study")]]);
+function home(){
+  show(card(el("strong","🎓 Hello, Student!")),
+    card(head("📋","#1d55c9","Fitter Test","ITI Fitter",()=>tests("exam")),tiles([["📝","Exam Test",()=>tests("exam")],["🖥️","C.B.T Exam Test",()=>tests("cbt")]])),
+    card(head("📗","#0f8a7e","Study File","PDFs, Notes, Study Guides",study)),
+    card(head("📤","#2b7ab8","Upload","Student Upload",uploads)),
+    card(head("🔐","#1b3a66","Admin Login","सिर्फ़ एडमिन",()=>admin()),adminTiles()));
+}
+async function tests(kind){try{await ensure();const list=(await exams(kind)).filter(x=>x.qs.length);
+  show(el("h2",kind==="cbt"?"C.B.T Exam Test":"Exam Test"),...(list.length?list.map(x=>{
+    const open=kind!=="cbt"||x.date===today(),b=btn(open?"टेस्ट शुरू करें":x.date<today()?"परीक्षा की तारीख निकल गई":"इस तारीख को खुलेगा",()=>login(x,kind),"main");b.disabled=!open;
+    return card(el("strong",x.name),el("div",(kind==="cbt"?"तारीख: "+x.date+", ":"")+x.qs.length+" सवाल"),b)}):[card(el("div","अभी कोई परीक्षा नहीं है।"))]))}catch(e){fail(e)}}
+function login(x,kind){
+  const n=inp("विद्यार्थी का नाम"),r=inp("रोल नंबर"),m=el("p");
+  show(btn("← वापस",()=>tests(kind)),card(el("h2","विद्यार्थी लॉगिन"),el("div",x.name),n,r,btn("टेस्ट शुरू करें",()=>{
+    const name=n.value.trim(),roll=r.value.trim();if(!name||!roll){m.textContent="नाम और रोल नंबर भरें।";return}
+    (kind==="cbt"?start:run)(x,x.qs,name,roll)},"main"),m));
+}
+function finish(x,set,name,roll,ans){
+  const s=set.filter((q,k)=>ans[k]===q.a).length,n=set.length,st=el("p","रिज़ल्ट सेव हो रहा है…");
+  show(card(el("h2",name+" (रोल "+roll+")"),el("h2","स्कोर: "+s+" / "+n),st,btn("Home",home,"main")),
+    ...set.map((q,k)=>card(el("strong",(k+1)+". "+q.q),pic(q),el("div",ans[k]===q.a?"सही":k in ans?"गलत":"छोड़ा गया"),el("div","सही उत्तर: "+q.o[q.a]))));
+  db.collection("results").add({uid:auth.currentUser.uid,name,roll,exam:x.name,kind:x.kind,s,n,t:Date.now()}).then(()=>st.textContent="रिज़ल्ट सेव हो गया।",()=>st.textContent="रिज़ल्ट सेव नहीं हुआ, स्क्रीनशॉट भेजें।");
+}
+function run(x,set,name,roll){
+  const ans={},clock=el("strong"),box=el("div"),end=Date.now()+(x.min||set.length)*60000;let i=0,over=false;
+  const done=()=>{if(over)return;over=true;finish(x,set,name,roll,ans)};
+  const draw=()=>{const q=set[i];box.textContent="";
+    box.append(card(el("strong","सवाल "+(i+1)+" / "+set.length),el("p",q.q),pic(q),...q.o.map((t,j)=>btn("("+L[j]+") "+t,()=>{ans[i]=j;draw()},"full"+(ans[i]===j?" on":"")))),
+      btn("Previous",()=>{i=Math.max(0,i-1);draw()}),btn("Next",()=>{i=Math.min(set.length-1,i+1);draw()},"main"),btn("Submit",()=>{if(confirm("टेस्ट जमा करें?"))done()}))};
+  show(card(el("div",name+" | रोल "+roll),el("span","बचा समय "),clock),box);draw();
+  const tick=()=>{const t=Math.max(0,Math.round((end-Date.now())/1000));clock.textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");if(!t)done()};
+  timer=setInterval(tick,1000);tick();
+}
+const dataURL=f=>new Promise((ok,no)=>{const R=new FileReader();R.onload=()=>ok(R.result);R.onerror=no;R.readAsDataURL(f)});
+async function pack(f){
+  const d={name:f.name,type:f.type||"",t:Date.now(),uid:auth.currentUser.uid};
+  if(f.type.startsWith("image/"))d.data=await shrink(f);
+  else if(/\.(html?|txt)$/i.test(f.name)){d.text=await f.text();if(/html?$/i.test(f.name))d.type="text/html"}
+  else d.data=await dataURL(f);
+  if(new Blob([d.data||d.text]).size>900000)throw Error("फ़ाइल बड़ी है (लगभग 650 KB तक ही)");
+  return d;
+}
+function picker(col,again){const i=el("input"),m=el("p");i.type="file";
+  i.onchange=async()=>{const f=i.files[0];if(!f)return;m.textContent="अपलोड हो रहा है…";
+    try{await db.collection(col).add(await pack(f));again("अपलोड हो गया।")}catch(e){m.textContent="अपलोड नहीं हुआ: "+(e.code||e.message);i.value=""}};
+  const d=el("div");d.append(i,m);return d}
+function view(x,back){let v;
+  if(x.link){v=el("a","लिंक खोलें");v.href=x.link;v.target="_blank";v.rel="noopener"}
+  else if(x.text!=null){if(x.type==="text/html"){v=el("iframe");v.sandbox="allow-scripts";v.srcdoc=x.text}else v=el("p",x.text)}
+  else if(x.data.startsWith("data:image/")){v=el("img");v.src=x.data}
+  else{v=el("a","⬇️ डाउनलोड करें");v.href=x.data;v.download=x.name}
+  show(btn("← वापस",back),card(el("strong",x.name),v))}
+async function files(col,back){const list=(await rows(col)).sort((a,b)=>b.t-a.t);
+  return list.length?list.map(x=>{const c=card(btn("📄 "+x.name,()=>view(x,back),"full"));
+    if(isAdmin())c.append(btn("हटाएँ",()=>{if(confirm("हटाएँ?"))db.doc(col+"/"+x.id).delete().then(back,fail)}));return c}):[card(el("div","अभी कोई फ़ाइल नहीं है।"))]}
+async function study(){try{await ensure();show(el("h2","Study File"),...await files("files",study))}catch(e){fail(e)}}
+async function uploads(msg){try{await ensure();
+  show(el("h2","Student Upload"),card(el("div",typeof msg==="string"?msg:"फ़ोटो या फ़ाइल चुनें। यह सिर्फ़ एडमिन को दिखेगी।"),picker("uploads",uploads)),...(isAdmin()?await files("uploads",uploads):[]))}catch(e){fail(e)}}
+async function admin(kind,sel){
+  if(!isAdmin()){const e=inp("एडमिन ईमेल","email"),p=inp("पासवर्ड","password"),m=el("p");
+    return show(card(el("h2","Admin Login"),e,p,btn("लॉगिन",()=>auth.signInWithEmailAndPassword(e.value.trim(),p.value).then(()=>admin(kind),()=>m.textContent="ईमेल या पासवर्ड गलत है"),"main"),m))}
+  const out=btn("लॉगआउट",()=>auth.signOut().then(ensure).then(home,fail));
+  try{
+  if(typeof kind!=="string")return show(el("h2","Admin Panel"),card(adminTiles()),btn("📊 रिज़ल्ट देखें",results,"full main"),btn("📤 विद्यार्थियों के अपलोड",uploads,"full"),out);
+  if(kind==="study"){const n=inp("फ़ाइल का नाम"),l=inp("Google Drive आदि का https लिंक");
+    return show(el("h2","Study File Upload"),card(picker("files",()=>admin("study"))),card(el("strong","बड़ी PDF: लिंक जोड़ें"),n,l,btn("लिंक जोड़ें",()=>{if(!n.value.trim()||!l.value.trim().startsWith("https://"))return alert("नाम और https लिंक भरें");db.collection("files").add({name:n.value.trim(),link:l.value.trim(),t:Date.now()}).then(()=>admin("study"),fail)},"main")),...await files("files",()=>admin("study")),out)}
+  const list=await exams(kind),pick=el("select"),name=inp("परीक्षा का नाम"),date=inp("","date"),min=inp("समय (मिनट)","number");
+  [{id:"",name:"➕ नई परीक्षा"},...list].forEach(x=>{const o=el("option",x.name);o.value=x.id;pick.append(o)});if(sel)pick.value=sel;
+  const q=inp("सवाल लिखें"),o=[0,1,2,3].map(j=>inp("विकल्प "+L[j])),a=el("select"),img=inp("","file"),code=el("textarea"),file=inp("","file"),m=el("p"),old=el("div");img.accept="image/*";code.rows=5;code.placeholder="कोड पेस्ट करें";
+  [0,1,2,3].forEach(j=>{const p=el("option","सही उत्तर: "+L[j]);p.value=j;a.append(p)});
+  const fill=()=>{const x=list.find(e=>e.id===pick.value);name.value=x?x.name:"";date.value=x&&x.date||today();min.value=x&&x.min||"";old.textContent="";
+    if(x)old.append(el("p","इस परीक्षा में "+x.qs.length+" सवाल हैं"),...x.qs.map((c,k)=>card(el("div",(k+1)+". "+c.q),pic(c),el("div","उत्तर: "+c.o[c.a]),btn("हटाएँ",()=>{if(confirm("सवाल हटाएँ?"))db.doc("questions/"+c.id).delete().then(()=>admin(kind,x.id),fail)}))))};
+  pick.onchange=fill;
+  const saveExam=async()=>{if(!name.value.trim())throw Error("परीक्षा का नाम लिखें");const id=pick.value||String(Date.now());
+    await db.doc("exams/"+id).set({name:name.value.trim(),kind,date:date.value,min:+min.value||0});return id};
+  const add=async (items)=>{m.textContent="सेव हो रहा है…";const id=await saveExam(),b=db.batch(),now=Date.now();
+    items.forEach((x,k)=>b.set(db.collection("questions").doc(),{...x,e:id,t:now+k}));await b.commit();await admin(kind,id);if(items.length)alert(items.length+" सवाल जुड़ गए")};
+  const oops=e=>m.textContent="काम नहीं हुआ: "+(e.code||e.message);
+  const typed=btn("✍️ यह सवाल जोड़ें",async ev=>{const v=o.map(z=>z.value.trim());if(!q.value.trim()||v.some(t=>!t))return oops(Error("सवाल और चारों विकल्प भरें"));
+    ev.target.disabled=true;try{await add([{q:q.value.trim(),o:v,a:+a.value,img:img.files[0]?await shrink(img.files[0]):""}])}catch(e){oops(e);ev.target.disabled=false}},"main");
+  const coded=btn("💻 कोड के सवाल जोड़ें",async ev=>{ev.target.disabled=true;try{
+    const items=parseCode(code.value).map((x,k)=>{const n=L.indexOf(x.a);if(!x.q||!Array.isArray(x.o)||x.o.length!==4||String(x.a).length!==1||n<0)throw Error("सवाल "+(k+1)+" में गलती");
+      return{q:x.q,o:x.o,a:n,img:/^data:image\//.test(x.img)?x.img:""}});await add(items)}catch(e){oops(e);ev.target.disabled=false}},"main");
+  file.onchange=async()=>{if(file.files[0])code.value=await file.files[0].text()};
+  show(el("h2",kind==="cbt"?"C.B.T Exam Upload":"Exam Test Upload"),card(pick,name,kind==="cbt"?date:"",min,btn("परीक्षा सेव करें",()=>add([]).catch(oops))),
+    m,card(el("strong","टाइप करके"),q,...o,a,el("div","फ़ोटो (ज़रूरी नहीं)"),img,typed),card(el("strong","कोड से"),file,code,coded),old,out);fill();
+  }catch(e){fail(e)}
+}
+async function results(){try{const R=await rows("results");
+  R.sort((a,b)=>a.exam.localeCompare(b.exam)||b.s/b.n-a.s/a.n||a.t-b.t);let last="",k=0;
+  show(btn("← Admin",()=>admin()),el("h2","रिज़ल्ट (रैंक के क्रम में)"),...R.map(u=>{const key=(u.kind==="cbt"?"CBT: ":"Exam: ")+u.exam;if(key!==last){last=key;k=0}
+    return card(el("strong",(++k)+". "+u.name+" (रोल "+u.roll+")"),el("div",key+", "+u.s+" / "+u.n+", "+new Date(u.t).toLocaleString("hi-IN")),btn("हटाएँ",()=>{if(confirm("हटाएँ?"))db.doc("results/"+u.id).delete().then(results,fail)}))}),R.length?"":card(el("div","अभी कोई रिज़ल्ट नहीं है।")))}catch(e){fail(e)}}
+const off=auth.onAuthStateChanged(()=>{off();home()});
+</script></body></html>
